@@ -1,17 +1,17 @@
 {
-  "name": "opensky",
-  "productName": "Opensky",
+  "name": "one-dive",
+  "productName": "One Dive",
   "version": "0.9.16",
   "private": true,
   "description": "Control your desktop by voice or text",
-  "author": "Saad Kamal and Opensky contributors",
+  "author": "Dinesh Builds, Saad Kamal and Opensky contributors",
   "main": "app/main.js",
   "scripts": {
-    "start": "node scripts/start.js",
+    "start": "npm run icons && node scripts/start.js",
     "cli": "node bin/opensky-cli.js",
     "test": "node --test",
-    "pack": "npm run servers && electron-builder --dir --config.appId=app.opensky.desktop.dev --config.mac.extendInfo.CFBundleDisplayName=\"Opensky Dev\"",
-    "dist": "npm run servers && electron-builder",
+    "pack": "npm run icons && npm run servers && electron-builder --dir --config.appId=io.github.vijaylakshmipld289-bit.onedive.dev --config.mac.extendInfo.CFBundleDisplayName=\"One Dive Dev\"",
+    "dist": "npm run icons && npm run servers && electron-builder",
     "servers": "node scripts/whisper.js && node scripts/llama.js && node scripts/windows-helper.js",
     "servers:arm64": "node scripts/whisper.js --arm64 && node scripts/llama.js --arm64",
     "whisper": "node scripts/whisper.js",
@@ -26,7 +26,7 @@
     "design": "node scripts/design.js",
     "design:screens": "node scripts/start.js scripts/design-screens.js",
     "audit:deps": "node scripts/check-dependencies.js && npm audit --include=dev --include=optional --include=peer --audit-level=moderate && npm audit signatures",
-    "dist:linux": "electron-builder --linux AppImage --x64 --publish never --config.appImage.artifactName='Opensky-${version}-linux-x64.${ext}' && electron-builder --linux tar.gz --x64 --publish never",
+    "dist:linux": "npm run icons && electron-builder --linux AppImage --x64 --publish never --config.appImage.artifactName='OneDive-${version}-linux-x64.${ext}' && electron-builder --linux tar.gz --x64 --publish never",
     "test:chatgpt": "node scripts/start.js scripts/check-chatgpt.js",
     "test:gnome": "node scripts/start.js scripts/check-gnome.js",
     "test:gemini": "node scripts/check-gemini.js",
@@ -40,10 +40,12 @@
     "assets": "node scripts/assets.js && node scripts/start.js scripts/covers.js",
     "demo-previews": "node scripts/start.js scripts/demo-previews.js",
     "screenshots": "node scripts/start.js scripts/screenshots.js",
-    "costs": "node scripts/costs.js"
+    "costs": "node scripts/costs.js",
+    "icons": "node scripts/one-dive-icons.js",
+    "dist:windows": "npm run icons && npm run servers && electron-builder --win nsis zip --x64 --publish never"
   },
   "build": {
-    "appId": "app.opensky.desktop",
+    "appId": "io.github.vijaylakshmipld289-bit.onedive",
     "files": [
       "app/**",
       "assets/**",
@@ -52,10 +54,7 @@
     "npmRebuild": false,
     "publish": {
       "provider": "generic",
-      "url": "https://github.com/saadkamal/opensky/releases/latest/download/",
-      "publisherName": [
-        "Monstar Lab Pte Ltd"
-      ]
+      "url": "https://github.com/vijaylakshmipld289-bit/opensky/releases/latest/download/"
     },
     "mac": {
       "extraResources": [
@@ -88,7 +87,7 @@
         "\\.(pak|bin|dat|car|asar|icns)$"
       ],
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "Opensky listens while voice control is active."
+        "NSMicrophoneUsageDescription": "One Dive listens while voice control is active."
       },
       "files": [
         "app/**",
@@ -96,7 +95,8 @@
         "!node_modules/@tesseract.js-data/eng/4.0.0/**",
         "!node_modules/@koromix/koffi-win32-*/**",
         "!node_modules/@koromix/koffi-linux-*/**"
-      ]
+      ],
+      "icon": "assets/one-dive.png"
     },
     "win": {
       "extraResources": [
@@ -146,7 +146,8 @@
         "!node_modules/@tesseract.js-data/eng/4.0.0/**",
         "!node_modules/@koromix/koffi-darwin-*/**",
         "!node_modules/@koromix/koffi-linux-*/**"
-      ]
+      ],
+      "icon": "assets/one-dive.png"
     },
     "icon": "assets/icon.png",
     "afterPack": "./scripts/verify-package.js",
@@ -160,7 +161,7 @@
         "tar.gz"
       ],
       "category": "Utility",
-      "executableName": "opensky",
+      "executableName": "one-dive",
       "files": [
         "app/**",
         "assets/**",
@@ -171,9 +172,10 @@
       "extraResources": [
         "packaging/omarchy/opensky.lua",
         "assets/icon.png"
-      ]
+      ],
+      "icon": "assets/one-dive.png"
     },
-    "artifactName": "Opensky-${version}-${os}-${arch}.${ext}",
+    "artifactName": "OneDive-${version}-${os}-${arch}.${ext}",
     "extraResources": [
       "LICENSE"
     ],
@@ -185,7 +187,10 @@
       "oneClick": true,
       "perMachine": false,
       "packElevateHelper": false,
-      "artifactName": "Opensky-${version}-win-${arch}-Setup.exe"
+      "artifactName": "OneDive-${version}-win-${arch}-Setup.exe"
+    },
+    "extraMetadata": {
+      "productName": "One Dive"
     }
   },
   "devDependencies": {
@@ -206,11 +211,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/saadkamal/opensky.git"
+    "url": "git+https://github.com/vijaylakshmipld289-bit/opensky.git"
   },
-  "homepage": "https://github.com/saadkamal/opensky",
+  "homepage": "https://github.com/vijaylakshmipld289-bit/opensky",
   "bugs": {
-    "url": "https://github.com/saadkamal/opensky/issues"
+    "url": "https://github.com/vijaylakshmipld289-bit/opensky/issues"
   },
   "engines": {
     "node": ">=22.13.0"

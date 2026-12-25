@@ -1,3 +1,7 @@
+# One Dive fork
+
+The guide below describes upstream Opensky. One Dive uses its own application ID and release channel. Automatic installation is disabled in the development build. The official download link in the README follows upstream stable releases and preserves the original update behavior.
+
 # The Opensky product guide
 
 Everything Opensky does, in one place: what each feature is for, how it behaves, the rules it has to follow, what it looks like, where it works and which files make it happen.
